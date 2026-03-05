@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Home Workout</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f0f;color:#fff;min-height:100vh}
+header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);padding:28px 20px;text-align:center;border-bottom:3px solid #e94560}
+h1{font-size:1.9em;letter-spacing:2px}
+header p{color:#aaa;margin-top:6px;font-size:.9em}
+.stats{display:flex;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.08);border-radius:8px;padding:6px 13px;font-size:.8em;color:#ddd}
+.stat b{color:#e94560}
+.tabs{display:flex;justify-content:center;gap:7px;padding:16px;flex-wrap:wrap;background:#111}
+.tb{background:#1e1e1e;border:2px solid #333;color:#aaa;padding:8px 14px;border-radius:30px;cursor:pointer;font-size:.8em;font-weight:600;line-height:1.4;text-align:center;transition:all .3s}
+.tb:hover,.tb.on{background:#e94560;border-color:#e94560;color:#fff}
+.tb.rest{border-color:#2e7d32;color:#81c784}
+.tb.rest.on{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.pg{max-width:860px;margin:0 auto;padding:18px}
+.ds{display:none}.ds.on{display:block}
+.dh{background:linear-gradient(135deg,#e94560,#c62828);border-radius:14px;padding:18px 22px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.dh.rd{background:linear-gradient(135deg,#2e7d32,#1b5e20)}
+.dh h2{font-size:1.35em}
+.badge{background:rgba(0,0,0,.3);border-radius:20px;padding:4px 13px;font-size:.8em}
+.st{font-size:.85em;font-weight:700;color:#e94560;text-transform:uppercase;letter-spacing:2px;margin:20px 0 9px;padding-left:11px;border-left:4px solid #e94560}
+.ec{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:11px;padding:13px 17px;margin-bottom:9px;display:flex;gap:13px;align-items:flex-start;cursor:pointer;position:relative;transition:all .3s}
+.ec:hover{border-color:#e94560;transform:translateX(3px)}
+.ec.done{border-color:#2e7d32;background:#0d1f0f;opacity:.7}
+.ec.done::after{content:'✓ Done';position:absolute;top:11px;right:13px;color:#4caf50;font-weight:700;font-size:.76em}
+.ei{width:46px;height:46px;border-radius:9px;background:linear-gradient(135deg,#e94560,#c62828);display:flex;align-items:center;justify-content:center;font-size:1.35em;flex-shrink:0}
+.en{font-size:.95em;font-weight:700;margin-bottom:3px}
+.em{color:#aaa;font-size:.78em;margin-bottom:3px}
+.em b{color:#e94560}
+.et{color:#777;font-size:.74em;font-style:italic}
+.cc{background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid #0f3460;border-radius:9px;padding:13px 17px;margin-bottom:8px;display:flex;gap:11px;align-items:center}
+.ci{font-size:1.6em}
+.cn{font-size:.88em;font-weight:700;margin-bottom:2px}
+.cd{color:#aaa;font-size:.77em}
+.cd b{color:#64b5f6}
+.pw{margin:16px 0}
+.pl{display:flex;justify-content:space-between;font-size:.76em;color:#aaa;margin-bottom:4px}
+.pb{background:#2a2a2a;border-radius:10px;height:9px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,#e94560,#ff6b6b);border-radius:10px;transition:width .5s}
+.tmr{background:#1a1a1a;border:1px solid #333;border-radius:11px;padding:16px;text-align:center;margin:16px 0}
+.td{font-size:2.7em;font-weight:700;color:#e94560;font-variant-numeric:tabular-nums}
+.tbtns{display:flex;justify-content:center;gap:9px;margin-top:11px}
+.tbtn{padding:8px 24px;border-radius:30px;border:none;cursor:pointer;font-weight:700;font-size:.86em}
+.tbtn.go{background:#e94560;color:#fff}
+.tbtn.rs{background:#333;color:#aaa}
+.rc{background:#0d1f0f;border:1px solid #2e7d32;border-radius:13px;padding:24px;text-align:center}
+.rc h3{color:#81c784;font-size:1.25em;margin-bottom:9px}
+.rc p{color:#aaa;line-height:1.7;margin-bottom:9px;font-size:.88em}
+.rtips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:13px}
+.rtip{background:#1a2e1a;border:1px solid #2e7d32;border-radius:7px;padding:7px 13px;font-size:.8em;color:#a5d6a7}
+.rb{background:#1e1e1e;border:1px dashed #444;color:#888;padding:9px 24px;border-radius:30px;cursor:pointer;margin:16px auto;display:block;font-size:.8em}
+.rb:hover{border-color:#e94560;color:#e94560}
+.bmi{background:#1a1a1a;border:1px solid #333;border-radius:11px;padding:17px;margin-bottom:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bn{font-size:2.6em;font-weight:800;color:#ffb74d;flex-shrink:0}
+.bi p{color:#aaa;font-size:.84em;line-height:1.7}
+.bi b{color:#ffb74d}
+.wg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}
+.wc{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;padding:11px;text-align:center;font-size:.76em}
+.wd{color:#e94560;font-weight:700;margin-bottom:3px}
+.wf{color:#aaa}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
+.ic{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:9px;padding:13px}
+.ii{font-size:1.25em;margin-bottom:5px}
+.it{font-weight:700;margin-bottom:3px;font-size:.87em}
+.ix{color:#aaa;font-size:.77em;line-height:1.5}
+@media(max-width:580px){.wg{grid-template-columns:repeat(2,1fr)}.ig{grid-template-columns:1fr}.bmi{flex-direction:column}.td{font-size:2.1em}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏋️ MY HOME WORKOUT</h1>
+  <p>Personalized Fat Loss Program · Dumbbells + Mat + Bodyweight</p>
+  <div class="stats">
+    <div class="stat">Age <b>38</b></div>
+    <div class="stat">Weight <b>90 kg</b></div>
+    <div class="stat">Height <b>173 cm</b></div>
+    <div class="stat">BMI <b>30.1</b></div>
+    <div class="stat">Dumbbells <b>2.5 kg &amp; 5 kg</b></div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tb on" onclick="show('ov')">📋 Overview</button>
+  <button class="tb" onclick="show('d1')">Day 1<br><small>Upper</small></button>
+  <button class="tb" onclick="show('d2')">Day 2<br><small>Cardio+Core</small></button>
+  <button class="tb rest" onclick="show('d3')">Day 3<br><small>Rest</small></button>
+  <button class="tb" onclick="show('d4')">Day 4<br><small>Lower</small></button>
+  <button class="tb" onclick="show('d5')">Day 5<br><small>Full Body</small></button>
+  <button class="tb rest" onclick="show('d6')">Day 6<br><small>Rest</small></button>
+  <button class="tb rest" onclick="show('d7')">Day 7<br><small>Rest</small></button>
+</div>
+
+<div class="pg">
+
+<!-- OVERVIEW -->
+<div id="ov" class="ds on">
+  <div class="dh"><div><h2>📋 Program Overview</h2><p style="color:rgba(255,255,255,.7);margin-top:3px">4 Days/Week Fat Loss Plan</p></div><div class="badge">Tap any day tab!</div></div>
+  <div class="bmi"><div class="bn">30.1</div><div class="bi"><p><b>BMI 30.1</b> — Obesity Class I. Very achievable to reverse!</p><p>Goal: Lose <b>~0.5–1 kg/week</b>. Target: <b>70–75 kg</b></p><p>Weekly calorie burn from plan: <b>~1,200–1,600 kcal</b></p><p style="color:#ffb74d;margin-top:5px">💡 Add <b>300–500 kcal daily deficit</b> from diet for best results.</p></div></div>
+  <div class="st">Weekly Schedule</div>
+  <div class="wg">
+    <div class="wc"><div class="wd">MON · Day 1</div><div class="wf">Upper Body + Cardio</div></div>
+    <div class="wc"><div class="wd">TUE · Day 2</div><div class="wf">Cardio + Core</div></div>
+    <div class="wc" style="border-color:#2e7d32"><div class="wd" style="color:#4caf50">WED · Rest</div><div class="wf">Recovery</div></div>
+    <div class="wc"><div class="wd">THU · Day 4</div><div class="wf">Lower Body + Cardio</div></div>
+    <div class="wc"><div class="wd">FRI · Day 5</div><div class="wf">Full Body + Cardio</div></div>
+    <div class="wc" style="border-color:#2e7d32"><div class="wd" style="color:#4caf50">SAT · Rest</div><div class="wf">Stretch/Walk</div></div>
+    <div class="wc" style="border-color:#2e7d32"><div class="wd" style="color:#4caf50">SUN · Rest</div><div class="wf">Full Rest</div></div>
+  </div>
+  <div class="st" style="margin-top:24px">Key Principles</div>
+  <div class="ig">
+    <div class="ic"><div class="ii">🔥</div><div class="it">High Reps = Fat Burn</div><div class="ix">With 2.5–5kg, use 15–20 reps/set. Keeps heart rate up and burns more calories.</div></div>
+    <div class="ic"><div class="ii">⏱️</div><div class="it">Short Rest Periods</div><div class="ix">Rest only 35–45 sec between sets. Boosts metabolism and mimics cardio.</div></div>
+    <div class="ic"><div class="ii">🏃</div><div class="it">Cardio Every Session</div><div class="ix">Every workout has 15+ min cardio on your mat and shoes. Main fat-burner!</div></div>
+    <div class="ic"><div class="ii">🥗</div><div class="it">Protein is Priority</div><div class="ix">Eat ~144g protein/day (1.6g/kg). Preserves muscle while losing fat. Drink 3L water.</div></div>
+  </div>
+  <div class="st" style="margin-top:24px">Rest Timer</div>
+  <div class="tmr"><div style="color:#aaa;font-size:.8em;margin-bottom:6px">Start after finishing each set</div>
+    <div class="td" id="ot">0:45</div>
+    <div class="tbtns"><button class="tbtn go" onclick="sT('ot',45)">▶️ Start</button><button class="tbtn rs" onclick="rT('ot',45)">↺ Reset</button></div>
+  </div>
+</div>
+
+<!-- DAY 1 -->
+<div id="d1" class="ds">
+  <div class="dh"><div><h2>💪 Day 1 — Upper Body</h2><p style="color:rgba(255,255,255,.7);margin-top:3px">Chest · Shoulders · Arms · Back</p></div><div class="badge">⏱ ~50 min</div></div>
+  <div class="pw"><div class="pl"><span>Progress</span><span id="p1c">0 / 8 done</span></div><div class="pb"><div class="pf" id="p1b" style="width:0%"></div></div></div>
+  <div class="st">🔥 Warm-Up · 5 min</div>
+  <div class="cc"><div class="ci">🙌</div><div><div class="cn">Arm Circles + Shoulder Rolls</div><div class="cd"><b>2 min</b> — forward &amp; backward, loosen shoulders</div></div></div>
+  <div class="cc"><div class="ci">⭐</div><div><div class="cn">Jumping Jacks</div><div class="cd"><b>3 min</b> — steady pace, heart rate rising</div></div></div>
+  <div class="st">💪 Strength · Tap each to mark done</div>
+  <div class="ec" id="e1a" onclick="tog('e1a','d1',8,1)"><div class="ei">🏋️</div><div><div class="en">Dumbbell Chest Press (on mat)</div><div class="em"><b>3 sets × 15 reps</b> · 5 kg each · Rest 40 sec</div><div class="et">Lie on mat, press up slowly. Squeeze chest at top. 3-sec descent.</div></div></div>
+  <div class="ec" id="e1b" onclick="tog('e1b','d1',8,1)"><div class="ei">🦾</div><div><div class="en">Dumbbell Shoulder Press</div><div class="em"><b>3 sets × 15 reps</b> · 5 kg each · Rest 40 sec</div><div class="et">Press from shoulder height overhead. Core tight, don't arch back.</div></div></div>
+  <div class="ec" id="e1c" onclick="tog('e1c','d1',8,1)"><div class="ei">💪</div><div><div class="en">Dumbbell Bicep Curls</div><div class="em"><b>3 sets × 18 reps</b> · 5 kg each · Rest 35 sec</div><div class="et">Elbows close to body. Slow on way down — resist gravity!</div></div></div>
+  <div class="ec" id="e1d" onclick="tog('e1d','d1',8,1)"><div class="ei">🔙</div><div><div class="en">Bent-Over Dumbbell Rows</div><div class="em"><b>3 sets × 15 reps</b> · 5 kg each · Rest 40 sec</div><div class="et">Hinge at hips, back flat. Pull to hip, squeeze shoulder blades.</div></div></div>
+  <div class="ec" id="e1e" onclick="tog('e1e','d1',8,1)"><div class="ei">🔱</div><div><div class="en">Lateral Raises</div><div class="em"><b>3 sets × 15 reps</b> · 2.5 kg each · Rest 35 sec</div><div class="et">Lift to shoulder height. Slight elbow bend. Don't shrug!</div></div></div>
+  <div class="ec" id="e1f" onclick="tog('e1f','d1',8,1)"><div class="ei">🔻</div><div><div class="en">Tricep Overhead Extension</div><div class="em"><b>3 sets × 15 reps</b> · One 5 kg · Rest 35 sec</div><div class="et">Hold one 5kg with both hands overhead. Lower behind head, extend up.</div></div></div>
+  <div class="ec" id="e1g" onclick="tog('e1g','d1',8,1)"><div class="ei">🫸</div><div><div class="en">Push-Ups</div><div class="em"><b>3 sets × 12–15 reps</b> · Bodyweight · Rest 40 sec</div><div class="et">On mat. Knees-down version OK. 3 sec down, push fast. Quality first!</div></div></div>
+  <div class="ec" id="e1h" onclick="tog('e1h','d1',8,1)"><div class="ei">🌊</div><div><div class="en">Dumbbell Chest Fly (on mat)</div><div class="em"><b>3 sets × 15 reps</b> · 2.5 kg each · Rest 35 sec</div><div class="et">Arms wide, arc together above chest. Feel the pec stretch.</div></div></div>
+  <div class="st">🏃 Cardio Finisher · 15 min</div>
+  <div class="cc"><div class="ci">🦵</div><div><div class="cn">High Knees</div><div class="cd"><b>3 × 1 min</b> · 30 sec rest — pump arms, knees to waist</div></div></div>
+  <div class="cc"><div class="ci">⭐</div><div><div class="cn">Fast Jumping Jacks</div><div class="cd"><b>3 × 1 min</b> · 30 sec rest</div></div></div>
+  <div class="cc"><div class="ci">🏔️</div><div><div class="cn">Mountain Climbers</div><div class="cd"><b>3 × 40 sec</b> · 20 sec rest — fast knee drives in plank position</div></div></div>
+  <div class="st">🧘 Cool-Down · 5 min</div>
+  <div class="cc"><div class="ci">🤗</div><div><div class="cn">Chest + Shoulder Stretch</div><div class="cd"><b>5 min</b> — doorframe chest stretch + cross-body shoulder. 30 sec each.</div></div></div>
+  <div class="tmr"><div style="color:#aaa;font-size:.8em;margin-bottom:6px">⏱ Rest Timer Between Sets</div>
+    <div class="td" id="t1">0:40</div>
+    <div class="tbtns"><button class="tbtn go" onclick="sT('t1',40)">▶️ Start</button><button class="tbtn rs" onclick="rT('t1',40)">↺ Reset</button></div>
+  </div>
+  <button class="rb" onclick="resetD('d1',8,1)">↺ Reset Day 1</button>
+</div>
+
+<!-- DAY 2 -->
+<div id="d2" class="ds">
+  <div class="dh"><div><h2>🔥 Day 2 — Cardio + Core</h2><p style="color:rgba(255,255,255,.7);margin-top:3px">Max Burn · Core Strength</p></div><div class="badge">⏱ ~45 min</div></div>
+  <div class="pw"><div class="pl"><span>Progress</span><span id="p2c">0 / 7 done</span></div><div class="pb"><div class="pf" id="p2b" style="width:0%"></div></div></div>
+  <div class="st">🔥 Warm-Up · 5 min</div>
+  <div class="cc"><div class="ci">🚶</div><div><div class="cn">March in Place</div><div class="cd"><b>2 min</b> — easy pace, arms swinging</div></div></div>
+  <div class="cc"><div class="ci">🌀</div><div><div class="cn">Hip Circles + Torso Twists</div><div class="cd"><b>3 min</b> — loosen core and hips</div></div></div>
+  <div class="st">💨 Cardio Circuit · 20 min</div>
+  <div class="cc"><div class="ci">🏃</div><div><div class="cn">High Knees — Max Effort</div><div class="cd"><b>4 × 1.5 min</b> · 30 sec rest — main fat burner today!</div></div></div>
+  <div class="cc"><div class="ci">🦘</div><div><div class="cn">Burpees (step-back version OK)</div><div class="cd"><b>3 × 10 reps</b> · 45 sec rest</div></div></div>
+  <div class="cc"><div class="ci">↔️</div><div><div class="cn">Lateral Step-Tap Side to Side</div><div class="cd"><b>3 × 1.5 min</b> · 30 sec rest — light feet on mat</div></div></div>
+  <div class="st">🧱 Core · Tap each to mark done</div>
+  <div class="ec" id="e2a" onclick="tog('e2a','d2',7,2)"><div class="ei">🔩</div><div><div class="en">Plank Hold</div><div class="em"><b>3 sets × 35–45 sec</b> · Bodyweight · Rest 30 sec</div><div class="et">Forearms on mat. Body straight. Hips level. Breathe steadily.</div></div></div>
+  <div class="ec" id="e2b" onclick="tog('e2b','d2',7,2)"><div class="ei">🪘</div><div><div class="en">Russian Twists with Dumbbell</div><div class="em"><b>3 sets × 20 reps (10/side)</b> · 2.5 kg · Rest 35 sec</div><div class="et">Sit, lean back, hold dumbbell, rotate torso side to side.</div></div></div>
+  <div class="ec" id="e2c" onclick="tog('e2c','d2',7,2)"><div class="ei">🦵</div><div><div class="en">Leg Raises</div><div class="em"><b>3 sets × 15 reps</b> · Bodyweight · Rest 30 sec</div><div class="et">Lie flat, hands under hips. Raise legs to 90°. Lower slowly — no floor touch!</div></div></div>
+  <div class="ec" id="e2d" onclick="tog('e2d','d2',7,2)"><div class="ei">🚲</div><div><div class="en">Bicycle Crunches</div><div class="em"><b>3 sets × 20 reps (10/side)</b> · Bodyweight · Rest 30 sec</div><div class="et">Hands behind head, alternate elbow to opposite knee. Don't pull neck!</div></div></div>
+  <div class="ec" id="e2e" onclick="tog('e2e','d2',7,2)"><div class="ei">🌉</div><div><div class="en">Glute Bridges</div><div class="em"><b>3 sets × 20 reps</b> · Bodyweight · Rest 30 sec</div><div class="et">Knees bent, drive hips up, squeeze glutes hard at top. Hold 1 sec.</div></div></div>
+  <div class="ec" id="e2f" onclick="tog('e2f','d2',7,2)"><div class="ei">⚓</div><div><div class="en">Dead Bug</div><div class="em"><b>3 sets × 10/side</b> · Bodyweight · Rest 30 sec</div><div class="et">Lie down, arms up, knees 90°. Lower opposite arm and leg. Back stays flat!</div></div></div>
+  <div class="ec" id="e2g" onclick="tog('e2g','d2',7,2)"><div class="ei">🧨</div><div><div class="en">Dumbbell Woodchoppers</div><div class="em"><b>3 sets × 12/side</b> · 2.5 kg · Rest 35 sec</div><div class="et">Hold with both hands, rotate diagonally high to low. Great for obliques!</div></div></div>
+  <div class="tmr"><div style="color:#aaa;font-size:.8em;margin-bottom:6px">⏱ Rest Timer</div>
+    <div class="td" id="t2">0:35</div>
+    <div class="tbtns"><button class="tbtn go" onclick="sT('t2',35)">▶️ Start</button><button class="tbtn rs" onclick="rT('t2',35)">↺ Reset</button></div>
+  </div>
+  <button class="rb" onclick="resetD('d2',7,2)">↺ Reset Day 2</button>
+</div>
+
+<!-- DAY 3 REST -->
+<div id="d3" class="ds">
+  <div class="dh rd"><div><h2>😴 Day 3 — Active Rest</h2><p style="color:rgba(255,255,255,.7);margin-top:3px">Recovery · Breathe · Recharge</p></div><div class="badge">🌿 Easy day</div></div>
+  <div class="rc"><h3>🌿 Your Body is Working — Even Now!</h3>
+    <p>Fat loss happens BETWEEN workouts too. Your muscles repair and metabolism stays elevated. This rest is part of your program, not a break from it.</p>
+    <p>Optional: 20–30 min gentle walk outdoors with your sports shoes.</p>
+    <div class="rtips"><div class="rtip">💧 Drink 3+ L water</div><div class="rtip">🥗 Eat high protein</div><div class="rtip">😴 Sleep 7–8 hours</div><div class="rtip">🚶 20 min walk optional</div><div class="rtip">🧘 5 min mat stretch</div><div class="rtip">❌ Avoid junk food</div></div>
+  </div>
+</div>
+
+<!-- DAY 4 -->
+<div id="d4" class="ds">
+  <div class="dh"><div><h2>🦵 Day 4 — Lower Body</h2><p style="color:rgba(255,255,255,.7);margin-top:3px">Legs · Glutes · Hamstrings · Calves</p></div><div class="badge">⏱ ~50 min</div></div>
+  <div class="pw"><div class="pl"><span>Progress</span><span id="p4c">0 / 7 done</span></div><div class="pb"><div class="pf" id="p4b" style="width:0%"></div></div></div>
+  <div class="st">🔥 Warm-Up · 5 min</div>
+  <div class="cc"><div class="ci">🦵</div><div><div class="cn">Leg Swings + Hip Circles</div><div class="cd"><b>2 min</b> — hold wall, swing legs front-back and side-side, 15x each</div></div></div>
+  <div class="cc"><div class="ci">🏃</div><div><div class="cn">Jogging in Place</div><div class="cd"><b>3 min</b> — moderate pace</div></div></div>
+  <div class="st">💥 Lower Body Strength · Tap each to mark done</div>
+  <div class="ec" id="e4a" onclick="tog('e4a','d4',7,4)"><div class="ei">🏋️</div><div><div class="en">Dumbbell Goblet Squat</div><div class="em"><b>4 sets × 18 reps</b> · One 5 kg at chest · Rest 40 sec</div><div class="et">Feet shoulder-width, squat deep, chest up. Drive through heels. King of leg exercises!</div></div></div>
+  <div class="ec" id="e4b" onclick="tog('e4b','d4',7,4)"><div class="ei">🚶</div><div><div class="en">Dumbbell Reverse Lunges</div><div class="em"><b>3 sets × 12/leg</b> · 5 kg each · Rest 40 sec</div><div class="et">Step back, lower back knee near floor, push through front heel to return.</div></div></div>
+  <div class="ec" id="e4c" onclick="tog('e4c','d4',7,4)"><div class="ei">🍑</div><div><div class="en">Romanian Deadlift</div><div class="em"><b>3 sets × 15 reps</b> · 5 kg each · Rest 40 sec</div><div class="et">Hinge at hips, feel hamstring stretch. Back stays flat — never rounded!</div></div></div>
+  <div class="ec" id="e4d" onclick="tog('e4d','d4',7,4)"><div class="ei">🌉</div><div><div class="en">Single-Leg Glute Bridge</div><div class="em"><b>3 sets × 15/leg</b> · Bodyweight · Rest 30 sec</div><div class="et">One leg extended. Drive hips up, squeeze glute hard at top.</div></div></div>
+  <div class="ec" id="e4e" onclick="tog('e4e','d4',7,4)"><div class="ei">🦿</div><div><div class="en">Sumo Squat + Calf Raise</div><div class="em"><b>3 sets × 15 reps</b> · One 5 kg · Rest 35 sec</div><div class="et">Wide stance, toes out. Squat, rise, then onto toes. Two moves in one!</div></div></div>
+  <div class="ec" id="e4f" onclick="tog('e4f','d4',7,4)"><div class="ei">🧱</div><div><div class="en">Wall Sit</div><div class="em"><b>3 sets × 40 sec</b> · Bodyweight · Rest 30 sec</div><div class="et">Back flat on wall, thighs parallel to floor. Hold and breathe through the burn!</div></div></div>
+  <div class="ec" id="e4g" onclick="tog('e4g','d4',7,4)"><div class="ei">🦶</div><div><div class="en">Standing Calf Raises</div><div class="em"><b>3 sets × 25 reps</b> · 5 kg each · Rest 30 sec</div><div class="et">Rise onto toes slowly, lower slowly. Step edge increases range if available.</div></div></div>
+  <div class="st">🏃 Cardio Finisher · 15 min</div>
+  <div class="cc"><div class="ci">⬛</div><div><div class="cn">Jump Squats (or fast squats)</div><div class="cd"><b>3 × 45 sec</b> · 30 sec rest — explosive, biggest calorie burn of the day</div></div></div>
+  <div class="cc"><div class="ci">↔️</div><div><div class="cn">Alternating Lateral Lunges</div><div class="cd"><b>3 × 1 min</b> · 30 sec rest — wide side steps</div></div></div>
+  <div class="cc"><div class="ci">⚡</div><div><div class="cn">Fast Feet Shuffle</div><div class="cd"><b>3 × 45 sec</b> · 20 sec rest — quick tiny steps, stay on toes</div></div></div>
+  <div class="st">🧘 Cool-Down · 5 min</div>
+  <div class="cc"><div class="ci">🧘</div><div><div class="cn">Hamstring + Quad + Hip Flexor Stretch</div><div class="cd"><b>5 min</b> — 30 sec each position on mat</div></div></div>
+  <div class="tmr"><div style="color:#aaa;font-size:.8em;margin-bottom:6px">⏱ Rest Timer</div>
+    <div class="td" id="t4">0:40</div>
+    <div class="tbtns"><button class="tbtn go" onclick="sT('t4',40)">▶️ Start</button><button class="tbtn rs" onclick="rT('t4',40)">↺ Reset</button></div>
+  </div>
+  <button class="rb" onclick="resetD('d4',7,4)">↺ Reset Day 4</button>
+</div>
+
+<!-- DAY 5 -->
+<div id="d5" class="ds">
+  <div class="dh"><div><h2>⚡ Day 5 — Full Body Burn</h2><p style="color:rgba(255,255,255,.7);margin-top:3px">Total Body · Max Calorie Burn · Week Finisher</p></div><div class="badge">⏱ ~55 min</div></div>
+  <div class="pw"><div class="pl"><span>Progress</span><span id="p5c">0 / 8 done</span></div><div class="pb"><div class="pf" id="p5b" style="width:0%"></div></div></div>
+  <div class="st">🔥 Warm-Up · 5 min</div>
+  <div class="cc"><div class="ci">🌀</div><div><div class="cn">Full-Body Dynamic Warm-Up</div><div class="cd"><b>5 min</b> — neck rolls, arm circles, hip circles, leg swings, torso twists. Top to bottom!</div></div></div>
+  <div class="st">⚡ Full Body Exercises · Tap each to mark done</div>
+  <div class="ec" id="e5a" onclick="tog('e5a','d5',8,5)"><div class="ei">🏋️</div><div><div class="en">Squat to Press (Thruster)</div><div class="em"><b>3 sets × 12 reps</b> · 5 kg each · Rest 45 sec</div><div class="et">Squat, stand, press overhead in one fluid motion. Best fat-burning combo!</div></div></div>
+  <div class="ec" id="e5b" onclick="tog('e5b','d5',8,5)"><div class="ei">🔙</div><div><div class="en">Renegade Rows</div><div class="em"><b>3 sets × 10/arm</b> · 5 kg · Rest 45 sec</div><div class="et">Push-up position gripping dumbbells. Row one to hip while balancing. Core tight!</div></div></div>
+  <div class="ec" id="e5c" onclick="tog('e5c','d5',8,5)"><div class="ei">🚶</div><div><div class="en">Dumbbell Walking Lunges</div><div class="em"><b>3 sets × 10/leg</b> · 5 kg each · Rest 40 sec</div><div class="et">Step into lunge, bring back leg forward. Walk around the room!</div></div></div>
+  <div class="ec" id="e5d" onclick="tog('e5d','d5',8,5)"><div class="ei">🌟</div><div><div class="en">Dumbbell Deadlift</div><div class="em"><b>3 sets × 15 reps</b> · 5 kg each · Rest 40 sec</div><div class="et">Hinge at hips, chest proud. Pull from floor to standing. Whole body engaged!</div></div></div>
+  <div class="ec" id="e5e" onclick="tog('e5e','d5',8,5)"><div class="ei">💨</div><div><div class="en">Dumbbell Swing (Kettlebell-style)</div><div class="em"><b>3 sets × 20 reps</b> · One 5 kg · Rest 40 sec</div><div class="et">Hold with both hands, hinge and swing to chest height. HIPS drive — not arms!</div></div></div>
+  <div class="ec" id="e5f" onclick="tog('e5f','d5',8,5)"><div class="ei">🔩</div><div><div class="en">Plank with Dumbbell Drag</div><div class="em"><b>3 sets × 10/side</b> · 2.5 kg · Rest 35 sec</div><div class="et">Plank on hands. Drag dumbbell across floor. Anti-rotation core challenge!</div></div></div>
+  <div class="ec" id="e5g" onclick="tog('e5g','d5',8,5)"><div class="ei">🌀</div><div><div class="en">Dumbbell Curl to Press</div><div class="em"><b>3 sets × 12 reps</b> · 5 kg each · Rest 35 sec</div><div class="et">Curl up, rotate palms, press overhead. Biceps + shoulders combined!</div></div></div>
+  <div class="ec" id="e5h" onclick="tog('e5h','d5',8,5)"><div class="ei">🏆</div><div><div class="en">Side Lunge + Bicep Curl</div><div class="em"><b>3 sets × 10/side</b> · 5 kg each · Rest 40 sec</div><div class="et">Step sideways into lunge while curling dumbbells. Inner thighs + biceps + balance!</div></div></div>
+  <div class="st">🔥 Cardio Blast · 15 min</div>
+  <div class="cc"><div class="ci">💥</div><div><div class="cn">Burpees</div><div class="cd"><b>3 × 10 reps</b> · 45 sec rest — full effort, top fat-burning exercise</div></div></div>
+  <div class="cc"><div class="ci">⚡</div><div><div class="cn">30-Second Sprint in Place</div><div class="cd"><b>5 rounds</b> · 30 sec rest — absolute max effort, then recover. Repeat 5x.</div></div></div>
+  <div class="st">🧘 Cool-Down · 5 min</div>
+  <div class="cc"><div class="ci">🧘</div><div><div class="cn">Full Body Stretch on Mat</div><div class="cd"><b>5 min</b> — hamstrings, hip flexors, chest, shoulders, spine twist. You earned it! 🌟</div></div></div>
+  <div class="tmr"><div style="color:#aaa;font-size:.8em;margin-bottom:6px">⏱ Rest Timer</div>
+    <div class="td" id="t5">0:45</div>
+    <div class="tbtns"><button class="tbtn go" onclick="sT('t5',45)">▶️ Start</button><button class="tbtn rs" onclick="rT('t5',45)">↺ Reset</button></div>
+  </div>
+  <button class="rb" onclick="resetD('d5',8,5)">↺ Reset Day 5</button>
+</div>
+
+<!-- DAY 6 -->
+<div id="d6" class="ds">
+  <div class="dh rd"><div><h2>🌿 Day 6 — Rest &amp; Stretch</h2></div><div class="badge">🧘 Light recovery</div></div>
+  <div class="rc"><h3>You crushed 4 workout days! 🎉</h3>
+    <p>Your body is burning fat even at rest — repairing muscles, building strength. Be proud!</p>
+    <p>Optional: 20–30 min light walk outdoors. No intensity needed.</p>
+    <div class="rtips"><div class="rtip">🚶 20–30 min gentle walk</div><div class="rtip">🧘 10 min stretching</div><div class="rtip">💧 Stay hydrated</div><div class="rtip">🥗 Eat clean today</div><div class="rtip">😴 Good sleep tonight</div><div class="rtip">📝 Plan next week!</div></div>
+  </div>
+</div>
+
+<!-- DAY 7 -->
+<div id="d7" class="ds">
+  <div class="dh rd"><div><h2>😴 Day 7 — Full Rest</h2></div><div class="badge">🌙 Recharge fully</div></div>
+  <div class="rc"><h3>Complete Rest Day 🌙</h3>
+    <p>No exercise. Let your body fully recharge. Every consistent week brings you closer to your goal!</p>
+    <p style="color:#ffb74d;margin-top:9px">💡 Weigh yourself tomorrow morning after bathroom. Track weekly — not daily — for accurate progress.</p>
+    <div class="rtips"><div class="rtip">😴 Sleep 8 hours</div><div class="rtip">💧 Hydrate all day</div><div class="rtip">🧠 Plan next week</div><div class="rtip">🎯 Stay motivated</div><div class="rtip">📊 Track progress</div><div class="rtip">🌟 You're doing great!</div></div>
+  </div>
+</div>
+
+</div>
+<script>
+var tiv={};
+var ids=['ov','d1','d2','d3','d4','d5','d6','d7'];
+function show(id){
+  document.querySelectorAll('.ds').forEach(function(s){s.classList.remove('on')});
+  document.querySelectorAll('.tb').forEach(function(b){b.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+  var i=ids.indexOf(id);
+  if(i>=0)document.querySelectorAll('.tb')[i].classList.add('on');
+  window.scrollTo(0,0);
+}
+function tog(eid,did,tot,dn){
+  document.getElementById(eid).classList.toggle('done');
+  upd(did,tot,dn);
+}
+function upd(did,tot,dn){
+  var done=document.querySelectorAll('#'+did+' .ec.done').length;
+  var pct=Math.round(done/tot*100);
+  var pb=document.getElementById('p'+dn+'b');
+  var pc=document.getElementById('p'+dn+'c');
+  if(pb)pb.style.width=pct+'%';
+  if(pc)pc.textContent=done+' / '+tot+' done';
+}
+function resetD(did,tot,dn){
+  document.querySelectorAll('#'+did+' .ec').forEach(function(c){c.classList.remove('done')});
+  upd(did,tot,dn);
+}
+function sT(id,sec){
+  if(tiv[id])clearInterval(tiv[id]);
+  var rem=sec,el=document.getElementById(id);
+  tiv[id]=setInterval(function(){
+    rem--;
+    if(rem<=0){clearInterval(tiv[id]);el.textContent='GO!';el.style.color='#4caf50';setTimeout(function(){el.textContent=fmt(sec);el.style.color='#e94560'},2000);}
+    else el.textContent=fmt(rem);
+  },1000);
+}
+function rT(id,sec){if(tiv[id])clearInterval(tiv[id]);var el=document.getElementById(id);el.textContent=fmt(sec);el.style.color='#e94560';}
+function fmt(s){var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r;}
+</script>
+</body>
+</html>
